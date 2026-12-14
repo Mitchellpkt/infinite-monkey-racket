@@ -1,0 +1,53 @@
+Number of generated characters (k): 1000000000000
+Total number of words: 35665975351
+Number of unique words in the Hamlet dictionary: 4606
+Number of unique matched words: 2670
+Total number of matches (including repetitions): 193211428
+
+Matches by word length:
+  1 letters: 2 unique words, 101599627 total matches
+  2 letters: 40 unique words, 75282079 total matches
+  3 letters: 209 unique words, 14567906 total matches
+  4 letters: 650 unique words, 1678054 total matches
+  5 letters: 843 unique words, 80569 total matches
+  6 letters: 828 unique words, 3089 total matches
+  7 letters: 95 unique words, 101 total matches
+  8 letters: 3 unique words, 3 total matches
+
+Run counts by length:
+  2-word runs: 1034204
+  3-word runs: 5590
+  4-word runs: 27
+
+Longest run:
+Length: 4 words
+a a raw a
+
+Windows: 1000000 of 1000000 characters
+Findings written: 8810 to /home/m/Projects/GitHub/hamlet-monkey-runs/1T-seed0/findings.csv
+Summary written: /home/m/Projects/GitHub/hamlet-monkey-runs/1T-seed0/findings.csv.summary.json
+Elapsed: 687.032 s
+Throughput: 1455536237 chars/s
+	Command being timed: "/home/m/Projects/GitHub/infinite-monkey-racket/rust/target/release/generate_and_search --total-chars 1_000_000_000_000 --window-size 1_000_000 --num-workers 16 --starting-seed 0 --out /home/m/Projects/GitHub/hamlet-monkey-runs/1T-seed0/findings.csv"
+	User time (seconds): 10986.21
+	System time (seconds): 0.27
+	Percent of CPU this job got: 1599%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:27.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 25124
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6789
+	Voluntary context switches: 4774
+	Involuntary context switches: 52129
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
