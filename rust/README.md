@@ -108,4 +108,4 @@ cargo fmt --check
 
 The tests cover the pinned text for seeds 0 and 42, the scanner, identical output for one and four workers, and verifying every row of a small run.
 
-`../.github/workflows/rust-cross-platform.yml` runs these tests on Linux, macOS (arm64 and x86_64) and Windows once the code is pushed, and fails unless all four platforms produce byte-identical output, which turns cross-platform reproducibility from a reasoned claim into an observed one.
+`../.github/workflows/rust-cross-platform.yml` runs these tests on Linux and Windows once the code is pushed, and fails unless both platforms produce byte-identical output, which turns cross-platform reproducibility into an observed result on those platforms. macOS is not currently in CI.

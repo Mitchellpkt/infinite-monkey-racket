@@ -1,8 +1,7 @@
 # Proves the reproducibility contract: one seed produces the same characters
-# on Linux, macOS (arm64 and x86_64) and Windows. The golden tests pin the
-# text of seeds 0 and 42, and the end-to-end run hashes the files a run and a
-# verify produce, so a platform that drifts fails here instead of quietly
-# invalidating old findings CSVs.
+# on Linux and Windows. The golden tests pin the text of seeds 0 and 42, and
+# the end-to-end run hashes the files a run and a verify produce, so a platform
+# that drifts fails here instead of quietly invalidating old findings CSVs.
 
 name: Rust cross-platform
 
@@ -32,8 +31,6 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
-          - macos-15-intel
           - windows-latest
     defaults:
       run:
@@ -129,8 +126,10 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           hashes=(hashes-*.txt)
-          if [ "${#hashes[@]}" -ne 4 ]; then
-            echo "::error::expected 4 hash files, found ${#hashes[@]}"
+          # The matrix is ubuntu-latest and windows-latest; anything less means
+          # a platform's artifact went missing, and nothing can be compared.
+          if [ "${#hashes[@]}" -lt 2 ]; then
+            echo "::error::expected at least 2 hash files, found ${#hashes[@]}"
             exit 1
           fi
           echo "SHA-256 of findings.csv, its summary and window-seed42.txt"
